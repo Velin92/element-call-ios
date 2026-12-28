@@ -9,9 +9,8 @@ import Combine
 import ElementCallHost
 @testable import ElementCallUI
 
-// The library does not expose `verifySnapshot`, `SimplySnapshotting`, `Diffing` or `snapshotView`
-// publicly, and the harness below needs all four to apply per-preview precision. Adapted from
-// Compound's harness, which does the same.
+// The library does not expose `snapshotView` publicly, and the harness below needs it to render a
+// preview with per-preview precision. Adapted from Compound's harness, which does the same.
 @testable import SnapshotTesting
 import SwiftUI
 import Testing
@@ -289,9 +288,12 @@ private extension Snapshotting where Value: SwiftUI.View, Format == UIImage {
 private extension Diffing where Value == UIImage {
     static func prefireImage(preferences: SnapshotPreferences, scale: CGFloat?) -> Diffing {
         lazy var originalDiffing = Diffing.image(precision: preferences.precision, perceptualPrecision: preferences.perceptualPrecision, scale: scale)
-        return Diffing(toData: { originalDiffing.toData($0) },
-                       fromData: { originalDiffing.fromData($0) },
-                       diff: { originalDiffing.diff($0, $1) })
+        // `diffV2`, not the deprecated `diff`, which wraps the reference, failure and difference
+        // images as XCTest attachments: the library drops those under Swift Testing, and a failure
+        // reaches the result bundle without its images.
+        return .diff(toData: { originalDiffing.toData($0) },
+                     fromData: { originalDiffing.fromData($0) },
+                     diffV2: { originalDiffing.diffV2($0, $1) })
     }
 }
 

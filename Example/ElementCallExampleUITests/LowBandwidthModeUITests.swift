@@ -57,6 +57,7 @@ final class LowBandwidthModeUITests: XCTestCase {
         toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
         XCTAssertTrue(waitUntilGone(toggle), "the switch closes the sheet")
         XCTAssertTrue(waitUntilHittable(bannerCancel), "and the banner says the mode is on (R20)")
+        XCTAssertEqual(bannerCancel.label, "Cancel", "the Cancel the camera's explanation tells people to select")
     }
     
     func testTheCameraExplainsInsteadOfTurningOn() {

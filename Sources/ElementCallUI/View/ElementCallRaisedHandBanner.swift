@@ -19,7 +19,7 @@ struct ElementCallRaisedHandBanner: View {
     var body: some View {
         ElementCallBanner(icon: .raisedHand,
                           text: L10n.handRaisedBanner,
-                          cancelLabel: L10n.a11yLowerHand,
+                          cancelHint: L10n.a11yLowerHand,
                           cancelIdentifier: ElementCallAccessibilityIdentifiers.lowerHand,
                           isCancelEnabled: context.viewState.isHandControlEnabled,
                           hasRaisedHandGlow: true) {
@@ -36,7 +36,7 @@ struct ElementCallLowBandwidthBanner: View {
     var body: some View {
         ElementCallBanner(icon: .videoCallOff,
                           text: L10n.lowBandwidthMode,
-                          cancelLabel: L10n.a11yTurnOffLowBandwidthMode,
+                          cancelHint: L10n.a11yTurnOffLowBandwidthMode,
                           cancelIdentifier: ElementCallAccessibilityIdentifiers.turnOffLowBandwidthMode,
                           isCancelEnabled: true,
                           hasRaisedHandGlow: false) {
@@ -50,7 +50,7 @@ struct ElementCallLowBandwidthBanner: View {
 struct ElementCallBanner: View {
     let icon: ElementCallIcon
     let text: String
-    let cancelLabel: String
+    let cancelHint: String
     let cancelIdentifier: String
     let isCancelEnabled: Bool
     let hasRaisedHandGlow: Bool
@@ -76,7 +76,10 @@ struct ElementCallBanner: View {
             }
             .buttonStyle(.plain)
             .disabled(!isCancelEnabled)
-            .accessibilityLabel(cancelLabel)
+            // Named by its visible text, so VoiceOver says, and Voice Control answers to, the
+            // "Cancel" that the Low bandwidth messages tell people to select (WCAG 2.5.3). What
+            // it cancels is the hint, and the banner's text is read just before it anyway.
+            .accessibilityHint(cancelHint)
             .accessibilityIdentifier(cancelIdentifier)
         }
         .padding(.leading, 14)

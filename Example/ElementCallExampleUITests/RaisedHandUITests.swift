@@ -87,6 +87,7 @@ final class RaisedHandUITests: XCTestCase {
     private func raise() {
         tapHandRow(expecting: "Raise hand")
         XCTAssertTrue(waitUntilHittable(bannerCancel), "the tap reached the row and the banner says so")
+        XCTAssertEqual(bannerCancel.label, "Cancel", "named by what it shows, so \"Tap Cancel\" finds it (WCAG 2.5.3)")
     }
     
     /// Raises, then lowers through the same row, and checks our tile agrees each time.
